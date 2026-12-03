@@ -26,7 +26,8 @@ def generate_relics(n):
         x = randrange(n)
         y = randrange(n)
         # Since this is a set, this is not guaranteed to add a new element all the time.
-        relics.add((x, y))
+        if (x, y) != (0, n-1): # FIXME: Refactor this.
+            relics.add((x, y))
     return relics
 
 
@@ -58,7 +59,7 @@ def make_move(player, move, grid_size):
 def print_grid(n, player, visited, relics, printover=True):
     '''Prints game grid'''
     if printover:
-        print('\x1b[H\x1b[2B')
+        print('\x1b[2J\x1b[H\x1b[2B')
     for i in range(n):
         for j in range(n):
             # Recall: rows grow on y, columns grow on x.
@@ -74,16 +75,24 @@ def print_grid(n, player, visited, relics, printover=True):
         print()
 
 
+def is_game_over(relics_collected, n):
+    return relics_collected == n
+
+
 if __name__ == '__main__':
     grid_size = get_grid_size()
     player = (0, grid_size - 1)
     visited = { player }
     relics = generate_relics(grid_size)
+    relics_collected = 0 # Number of relics collected
     print_grid(grid_size, player, visited, relics, printover=False)
     move = get_next_move()
-    while move != 'q':
+    while move != 'q' and not is_game_over(relics_collected, grid_size):
         player = make_move(player, move, grid_size)
+        if player in relics and player not in visited:
+            relics_collected += 1
         visited.add(player)
+        print(f'Score: {relics_collected}')
         print_grid(grid_size, player, visited, relics)
         move = get_next_move()
     print('Game over!')
