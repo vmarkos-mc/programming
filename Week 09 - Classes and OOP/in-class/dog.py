@@ -1,31 +1,22 @@
-def bark():
-    print('Woof!')
+# A dummy class representing a dog
 
-def walk(x):
-    x += 1
-    print_dog(x)
-    return x
+class Dog:
+    # Class initialiser
+    def __init__(self, name):
+        # Initialise dog location
+        self.x = 0
+        self.name = name
 
-def run(x):
-    x += 3
-    print_dog(x)
-    return x
+    def bark(self):
+        print(f'{self.name} says: Woof!')
 
-def print_dog(x):
-    ground = '_' * 10
-    ground = ground[:x] + '*' + ground[(x+1):]
-    print(ground)
+    def walk(self):
+        self.x += 1
+    
+    def run(self):
+        self.x += 3
 
-if __name__ == '__main__':
-    x = 0
-    print_dog(x)
-    while True:
-        action = input('Enter dog action: ')
-        if action == 'walk':
-            x = walk(x)
-        elif action == 'run':
-            x = run(x)
-        elif action == 'bark':
-            bark()
-        else:
-            print('Invalid action!')
+    def __str__(self):
+        ground = '_' * 10
+        ground = ground[:self.x] + '*' + ground[(self.x+1):]
+        return ground
