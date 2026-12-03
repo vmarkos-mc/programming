@@ -8,8 +8,10 @@ def get_grid_size():
     corresponding number of rows/columns as an integer.'''
     # We use the `.lower()` to make sure input is parsed as lower-case characters.
     size = input('Please, enter game grid size (s/m/l): ').lower()
-    while size not in {'s', 'm', 'l'}:
+    while size not in {'s', 'm', 'l', 'd'}:
         size = input('Please, enter game grid size (s/m/l): ').lower()
+    if size == 'd':
+        return 5
     if size == 's':
         return 15
     if size == 'm':
