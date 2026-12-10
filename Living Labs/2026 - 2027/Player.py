@@ -19,6 +19,11 @@ class Player:
     @property
     def visited(self):
         return self.__visited
+
+
+    @property
+    def location(self):
+        return (self.x, self.y)
         
 
 
