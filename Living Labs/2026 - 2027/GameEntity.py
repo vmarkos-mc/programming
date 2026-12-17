@@ -35,16 +35,17 @@ class GameEntity:
         '''Computes the new player position, clamping the player into the grid.'''
         x, y = self.__player.location # Tuple unpacking
         if move == Actions.UP and y > 0:
-            self.__player.set_location(x, y - 1)
+            y -= 1
         elif move == Actions.DOWN and y < self.size - 1:
-            self.__player.set_location(x, y + 1)
+            y += 1
         elif move == Actions.LEFT and x > 0:
-            self.__player.set_location(x - 1, y)
+            x -= 1
         elif move == Actions.RIGHT and x < self.size - 1:
-            self.__player.set_location(x + 1, y)
+            x += 1
         # Update relics collected count
-        if self.__player.location in self.__relics:
+        if (x, y) in self.__relics and (x, y) not in self.__player.visited:
             self.__relics_collected += 1
+        self.__player.set_location(x, y)
 
 
     # Overriden Magic Functions

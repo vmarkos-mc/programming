@@ -9,11 +9,13 @@ if __name__ == '__main__':
     ui = UI()
     size = ui.read_grid_size()
     game = GameEntity(size)
-    move = ui.read_next_move
     ui.render(game)
-    while move != Actions.QUIT and not game.is_over:
+    move = ui.read_next_move()
+    while move != Actions.QUIT:
         game.make_move(move)
         ui.render(game)
+        if game.is_over:
+            break
         move = ui.read_next_move()
 
 
