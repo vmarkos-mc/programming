@@ -13,7 +13,13 @@ def fib(n):
     return current
 
 
+def fib_rec(n):
+    if n < 2:
+        return 1
+    return fib_rec(n - 1) + fib_rec(n - 2)
+
+
 if __name__ == '__main__':
-    fns = [fib]
+    fns = [fib, fib_rec]
     for f in fns:
-        print(', '.join(str(f(n)) for n in range(10)))
+        print(', '.join(str(f(n)) for n in range(50)))
